@@ -7,5 +7,5 @@ def user():
     uid = request.args.get("id")
     conn = sqlite3.connect("db.sqlite")
     cur = conn.cursor()
-    cur.execute("SELECT * FROM users WHERE id = " + uid)
+    cur.execute("SELECT * FROM users WHERE id = " + uid + " LIMIT 1")
     return str(cur.fetchall())
